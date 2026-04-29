@@ -1,0 +1,53 @@
+scp -r /opt/Baumer_neoAPI/examples/src/getting_started adminstall@10.1.1.129:/home/adminstall/
+
+
+cmake --build .
+cmake ..
+
+apt-get update && apt-get install -y usbutils // pour installer les packages pour verifier la connexion USB
+lsusb
+
+docker run -it --device /dev/bus/usb:/dev/bus/usb --name smart-test6 smart-test
+
+
+docker buildx build --platform linux/arm64 -t smart-test .
+
+
+mount -o remount,rw /
+
+scp -r /opt/Baumer_neoAPI/examples/src/getting_started/out/mon_image_ok.bmp adminstall@10.1.1.129:/home/adminstall/
+
+
+docker compose up -d
+docker compose down
+docker compose stop smart-test
+docker container prune // supprime les cointainers arreter 
+docker rm -f $(docker ps -aq)
+
+LC_ALL=C ./getting_started_cpp
+
+
+docker run -d -p 3306:3306 -v mysql_data:/var/lib/mysql --name db-smart  mon-mysql
+
+
+
+
+
+docker buildx build --platform linux/arm64 -t 10.1.1.36:5000/debian-arm-vcpkg --push .
+
+
+
+pour https: nano /etc/docker/daemon.json
+{
+  "insecure-registries": ["10.1.1.36:5000"]
+}
+
+
+cmake -S .. -DCMAKE_TOOLCHAIN_FILE=/opt/vcpkg/scripts/buildsystems/vcpkg.cmake -G Ninja
+
+
+
+
+
+#------------------- generate certificat
+

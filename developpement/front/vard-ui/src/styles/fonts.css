@@ -1,0 +1,10 @@
+@keyframes blob1 {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(30px, -20px) scale(1.1); }
+}
+@keyframes blob2 {
+    0%, 100% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(-20px, 30px) scale(1.05); }
+}
+.animate-blob1 { animation: blob1 8s infinite ease-in-out; }
+.animate-blob2 { animation: blob2 10s infinite ease-in-out; }

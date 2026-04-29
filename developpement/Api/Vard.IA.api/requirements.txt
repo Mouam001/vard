@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pandas
+numpy
+joblib
+scikit-learn==1.6.1
+xgboost
+pydantic
+google-genai
+python-dotenv
+pillow
+python-multipart
